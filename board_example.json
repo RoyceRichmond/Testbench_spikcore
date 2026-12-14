@@ -1,0 +1,174 @@
+{
+  "name": "Spikcore + Analog Discovery 3",
+  "chip": {
+    "vdd": 3.3,
+    "v_pin_min": -0.3,
+    "v_pin_max": 3.6,
+    "bonded": [
+      "I_IN0",
+      "VOUT_0",
+      "I_IN1",
+      "VOUT_1",
+      "I_IN2",
+      "VOUT_2",
+      "I_IN3",
+      "VOUT_3",
+      "VIN_S0",
+      "VOUT_S0",
+      "VIN_S1",
+      "VOUT_S1",
+      "VIN_S2",
+      "VOUT_S2",
+      "VIN_LIF",
+      "VOUT_LIF",
+      "V_EX",
+      "V_INH",
+      "VAH_bias"
+    ],
+    "swmatrix_pins": [
+      "VOUT_0",
+      "I_IN0",
+      "VOUT_1",
+      "I_IN1",
+      "VOUT_2",
+      "I_IN2",
+      "VOUT_3",
+      "I_IN3",
+      "VOUT_4",
+      "I_IN4",
+      "PIN11",
+      "PIN12",
+      "VOUT_S0",
+      "VIN_S0",
+      "VOUT_S1",
+      "VIN_S1",
+      "VOUT_S2",
+      "VIN_S2",
+      "VOUT_S3",
+      "VIN_S3",
+      "VOUT_S4",
+      "VIN_S4",
+      "VOUT_S5",
+      "VIN_S5"
+    ],
+    "_nota": "bonded = pines con pad y bonding (aportan ~2.2 pF y ~0.53 nS c/u). swmatrix_pins = orden PIN[1..24] de la matriz (del netlist del top del repo; verifícalo en el GDS final)"
+  },
+  "power": {
+    "VDD3V3": "V+",
+    "VDD_AH": "V+"
+  },
+  "swmatrix": {
+    "available": true,
+    "EN": 0,
+    "CLK": 1,
+    "DATA": 2,
+    "en_apply_level": 1,
+    "t_half": 2e-05
+  },
+  "bias": {
+    "VAH_bias": {
+      "source": "dac",
+      "channel": 0
+    },
+    "V_EX": {
+      "source": "dac",
+      "channel": 1
+    },
+    "V_INH": {
+      "source": "dac",
+      "channel": 2
+    },
+    "_nota": "source: 'dac' (MCP4728 por I2C), 'awg' (W1/W2 en DC, channel 0/1), 'fixed' (trimmer: el testbench te pide el valor), 'supply' (=VDD) o 'gnd'"
+  },
+  "dac": {
+    "type": "mcp4728",
+    "addr": 96,
+    "scl": 14,
+    "sda": 15,
+    "vref": 3.3
+  },
+  "awg": {
+    "W1": "inject",
+    "W2": "VIN_S0",
+    "_nota": "W1/W2: 'inject' (alimenta las R_inj de las neuronas y del LIF) o el nombre del pin que maneja directo"
+  },
+  "inject": {
+    "I_IN0": {
+      "R": 470000000.0
+    },
+    "I_IN1": {
+      "R": 470000000.0
+    },
+    "I_IN2": {
+      "R": 470000000.0
+    },
+    "I_IN3": {
+      "R": 470000000.0
+    },
+    "VIN_LIF": {
+      "R": 100000000.0
+    },
+    "_nota": "R en serie desde el AWG de inyección; o {'type':'vccs','gm':A/V,'v0':V} para un transconductor"
+  },
+  "loads": {
+    "VOUT_0": {
+      "R": 250000.0,
+      "v": 0.0
+    },
+    "VOUT_1": {
+      "R": 250000.0,
+      "v": 0.0
+    },
+    "VOUT_2": {
+      "R": 250000.0,
+      "v": 0.0
+    },
+    "VOUT_3": {
+      "R": 250000.0,
+      "v": 0.0
+    },
+    "VOUT_S0": {
+      "type": "thevenin",
+      "R": 25000.0,
+      "v": 1.65
+    },
+    "VOUT_S1": {
+      "type": "thevenin",
+      "R": 25000.0,
+      "v": 1.65
+    },
+    "VOUT_S2": {
+      "type": "thevenin",
+      "R": 25000.0,
+      "v": 1.65
+    },
+    "_nota": "VOUT_k: R a GND como en los tb del repo. VOUT_Sk: 'thevenin' (2R a VDD y 2R a GND = R a VDD/2) o 'tia' (R = Rf, v = Vref)"
+  },
+  "scope": {
+    "1": "VOUT_0",
+    "2": "VOUT_S0"
+  },
+  "logic": {
+    "VOUT_0": 8,
+    "VOUT_1": 9,
+    "VOUT_2": 10,
+    "VOUT_3": 11,
+    "VOUT_LIF": 12
+  },
+  "neuron_v_mem": 1.28,
+  "lif_v_in": 0.7,
+  "parasitics": {
+    "c_pad": 2.2e-12,
+    "g_pad": 5.3e-10,
+    "c_board": 5e-12,
+    "c_scope": 2.4e-11,
+    "r_scope": 1000000.0,
+    "c_logic": 5e-12,
+    "r_logic": 1000000.0,
+    "_nota": "Solo para el gemelo. c_board_pin permite fijar la C de placa de un pin: p. ej. {'VIN_LIF': 0.5e-12}",
+    "c_board_pin": {
+      "VIN_LIF": 5e-13
+    }
+  },
+  "_LEEME": "Describe TU placa. Solo hace falta poner lo que difiere de los valores por defecto (board.py: DEFAULT_BOARD). Unidades SI (V, Ohm, F)."
+}

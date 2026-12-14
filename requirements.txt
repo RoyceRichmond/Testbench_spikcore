@@ -1,0 +1,4 @@
+numpy
+matplotlib
+# + Digilent WaveForms (runtime del SDK: dwf.dll / libdwf.so / dwf.framework)
+# Opcional para regenerar referencias: ngspice >= 40 y el PDK gf180mcuD
