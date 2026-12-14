@@ -1,0 +1,1 @@
+tb_AH_neuron_arr del repo (intención; el .sch tiene el símbolo desconectado): I = 1.0/1.1/0.6 nA pulsos 1u/5u, VDD=1.6, v_bias=0.50

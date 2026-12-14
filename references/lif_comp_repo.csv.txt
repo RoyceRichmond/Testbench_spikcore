@@ -1,0 +1,1 @@
+tb_LIF_comp del repo: I=10 nA desde 2 us, VDD=3.3, v_rew=0 (en el top del chip v_rew=VSS)

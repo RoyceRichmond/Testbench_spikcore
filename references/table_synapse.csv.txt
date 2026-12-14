@@ -1,0 +1,1 @@
+Corriente de salida de la sinapsis (salida a 1.65 V; + = sale de la sinapsis). mode_inh=0: v_bias=V_EX (V_INH=3.3, v_ctrl=0); mode_inh=1: v_bias=V_INH (V_EX=0, v_ctrl=1)

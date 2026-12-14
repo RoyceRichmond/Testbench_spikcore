@@ -1,0 +1,1 @@
+Neurona AH con pad (2.2 pF, 0.53 nS) + 5 pF de placa en I_IN y VOUT, RL=250k, I DC ideal. stuck_high=1: la salida queda en alto (I_in > I_reset)

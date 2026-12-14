@@ -1,0 +1,1 @@
+Estímulo del tb_AH_neuron escalado x1, x3, x6 con pad+placa en I_IN y VOUT

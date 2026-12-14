@@ -1,0 +1,1 @@
+tb_neuron_synapse (versión realizable en el chip): spike(0.5us/15us)->S0->N0 ; spike->S1->N1->S2->N2; ve=0.37 vi=0 v_bias=0.6, v_ctrl=0 (exc). o*=salidas, m*=membranas

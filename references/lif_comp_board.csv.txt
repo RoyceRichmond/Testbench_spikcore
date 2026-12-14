@@ -1,0 +1,1 @@
+LIF_comp con pad (2.2 pF, 0.53 nS) en VIN_LIF y VOUT_LIF + C extra de placa (c_*_extra; -1 = sin pads). estado: 1 = dispara normal, 0 = queda trabado en la fase de disparo, 2 = conmutación anómala rápida. Conclusión: VIN_LIF corto (R_inj pegada al pin) y VOUT_LIF con buffer de baja capacitancia.

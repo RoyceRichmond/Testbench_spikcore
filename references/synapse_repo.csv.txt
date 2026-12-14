@@ -1,0 +1,1 @@
+tb_synapse del repo: corriente de salida I=(V-1.65)/25k; v_ctrl=0 (0-9us) exc, 1 (9-20us) inh

@@ -1,0 +1,1 @@
+Red con pads (2.2 pF, 0.53 nS c/u) + 5 pF de placa por nodo: frecuencia de cada neurona vs V_EX
